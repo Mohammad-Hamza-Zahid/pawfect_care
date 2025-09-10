@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "357336520634",
+    "project_id": "pawfect-care-68d62",
+    "storage_bucket": "pawfect-care-68d62.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:357336520634:android:bed8ed866133f62cb3af83",
+        "android_client_info": {
+          "package_name": "com.example.pawfect_care"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7An0G69tfmuKUI-Ct4B755iR__mi7h4w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
