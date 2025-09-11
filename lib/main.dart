@@ -54,10 +54,10 @@ class AuthGate extends StatelessWidget {
       return LoginPage();
     } else {
 
-      if (authController.getUser!.role!.toLowerCase() == "Pet Owner") {
+      if (authController.getUser!.role! == "Pet Owner") {
         return PetOwnerScreen();
       } 
-      else if(authController.getUser!.role!.toLowerCase() == "Veterinarian"){
+      else if(authController.getUser!.role! == "Veterinarian"){
         return VetScreen();
       }
       else {

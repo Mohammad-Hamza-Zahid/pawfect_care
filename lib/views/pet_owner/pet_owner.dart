@@ -3,6 +3,8 @@ import 'package:pawfect_care/controllers/auth_controller.dart';
 import 'package:pawfect_care/helper/helper.dart';
 import 'package:pawfect_care/helper/navigation.dart';
 import 'package:pawfect_care/views/auth/login.dart';
+import 'package:pawfect_care/views/pet_owner/add_appointment.dart';
+import 'package:pawfect_care/views/pet_owner/add_pet_screen.dart';
 import 'package:provider/provider.dart';
 
 class PetOwnerScreen extends StatelessWidget {
@@ -18,7 +20,7 @@ class PetOwnerScreen extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () async {
-              showLoading(context); 
+              showLoading(context);
               await authController.userLogout();
 
               if (authController.getErrorMessage != null) {
@@ -35,6 +37,24 @@ class PetOwnerScreen extends StatelessWidget {
             },
 
             icon: Icon(Icons.logout),
+          ),
+        ],
+      ),
+
+      body: Column(
+        children: [
+          ElevatedButton(
+            onPressed: () {
+              goTo(context, PetManagementScreen());
+            },
+            child: Text("add pet"),
+          ),
+
+          ElevatedButton(
+            onPressed: () {
+              goTo(context, AppointmentScreen());
+            },
+            child: Text("add Appointment"),
           ),
         ],
       ),
