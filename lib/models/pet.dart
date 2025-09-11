@@ -1,5 +1,6 @@
 class Pet {
   final String id;
+  final String userId; // 🆕 Add userId
   final String name;
   final String species;
   final String breed;
@@ -9,6 +10,7 @@ class Pet {
 
   Pet({
     required this.id,
+    required this.userId, // 🆕 Add userId
     required this.name,
     required this.species,
     required this.breed,
@@ -19,6 +21,7 @@ class Pet {
 
   Map<String, dynamic> toMap() {
     return {
+      'userId': userId, // 🆕 Save userId
       'name': name,
       'species': species,
       'breed': breed,
@@ -31,6 +34,7 @@ class Pet {
   factory Pet.fromMap(String id, Map<String, dynamic> data) {
     return Pet(
       id: id,
+      userId: data['userId'] ?? '', // 🆕 Read userId
       name: data['name'] ?? '',
       species: data['species'] ?? '',
       breed: data['breed'] ?? '',

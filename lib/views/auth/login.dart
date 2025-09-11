@@ -94,7 +94,7 @@ class _LoginPageState extends State<LoginPage> {
                     if (authController.getErrorMessage == null) {
 
                     if (authController.getUser!.role! =="Pet Owner") {
-                              goToAndRemoveAll(context, PetOwnerScreen());
+                              goToAndRemoveAll(context, HomeScreen());
                     } else if (authController.getUser!.role! =="Veterinarian") {
                               goToAndRemoveAll(context, VetScreen());
                     } else {

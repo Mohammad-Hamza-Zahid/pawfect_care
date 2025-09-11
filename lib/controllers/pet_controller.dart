@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import '../models/pet.dart';
 import '../services/pet_service.dart';
 
-class PetController with ChangeNotifier {
+class PetController extends ChangeNotifier {
   final PetService _petService = PetService();
 
   List<Pet> _pets = [];
@@ -12,9 +12,10 @@ class PetController with ChangeNotifier {
   bool get isLoading => _isLoading;
 
   PetController() {
-    fetchPets();
+    fetchPets(); // load pets when controller is created
   }
 
+  // ✅ Fetch pets
   void fetchPets() {
     _isLoading = true;
     notifyListeners();
@@ -26,14 +27,17 @@ class PetController with ChangeNotifier {
     });
   }
 
+  // ✅ Add a new pet
   Future<void> addPet(Pet pet) async {
     await _petService.addPet(pet);
   }
 
+  // ✅ Update a pet
   Future<void> updatePet(Pet pet) async {
     await _petService.updatePet(pet);
   }
 
+  // ✅ Delete a pet
   Future<void> deletePet(String petId) async {
     await _petService.deletePet(petId);
   }

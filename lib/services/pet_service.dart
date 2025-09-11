@@ -8,28 +8,26 @@ class PetService {
 
   String get userId => _auth.currentUser!.uid;
 
+  // ✅ Add new pet to top-level "pets" collection
   Future<void> addPet(Pet pet) async {
-    await _db.collection('users').doc(userId).collection('pets').add(pet.toMap());
+    await _db.collection('pets').add(pet.toMap());
   }
 
+  // ✅ Update pet
   Future<void> updatePet(Pet pet) async {
-    await _db
-        .collection('users')
-        .doc(userId)
-        .collection('pets')
-        .doc(pet.id)
-        .update(pet.toMap());
+    await _db.collection('pets').doc(pet.id).update(pet.toMap());
   }
 
+  // ✅ Delete pet
   Future<void> deletePet(String petId) async {
-    await _db.collection('users').doc(userId).collection('pets').doc(petId).delete();
+    await _db.collection('pets').doc(petId).delete();
   }
 
+  // ✅ Get all pets for current user
   Stream<List<Pet>> getPets() {
     return _db
-        .collection('users')
-        .doc(userId)
         .collection('pets')
+        .where('userId', isEqualTo: userId) // filter pets by logged-in user
         .snapshots()
         .map((snapshot) =>
             snapshot.docs.map((doc) => Pet.fromMap(doc.id, doc.data())).toList());

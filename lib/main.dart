@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:pawfect_care/controllers/appointment_controller.dart';
+// import 'package:pawfect_care/controllers/appointment_controller.dart';
 import 'package:pawfect_care/controllers/auth_controller.dart';
+import 'package:pawfect_care/controllers/pet_controller.dart';
 import 'package:pawfect_care/views/auth/login.dart';
-import 'package:pawfect_care/views/auth/register.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:pawfect_care/views/pet_owner/pet_owner.dart';
 import 'package:pawfect_care/views/shelter/shelter.dart';
@@ -16,8 +18,19 @@ void main()async{
     options: DefaultFirebaseOptions.currentPlatform,
   );
   runApp(
-    ChangeNotifierProvider(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
       create: (context) => AuthController(),
+    ),
+    ChangeNotifierProvider(
+      create: (context) => PetController(),
+    ),
+    ChangeNotifierProvider(
+      create: (context) => AppointmentController(),
+    )
+      ],
+
       child: MyApp(),
     )
   );
@@ -55,7 +68,7 @@ class AuthGate extends StatelessWidget {
     } else {
 
       if (authController.getUser!.role! == "Pet Owner") {
-        return PetOwnerScreen();
+        return HomeScreen();
       } 
       else if(authController.getUser!.role! == "Veterinarian"){
         return VetScreen();
