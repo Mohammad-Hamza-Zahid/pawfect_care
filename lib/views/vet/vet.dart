@@ -5,6 +5,7 @@ import 'package:pawfect_care/helper/navigation.dart';
 import 'package:pawfect_care/views/auth/login.dart';
 import 'package:pawfect_care/views/vet/VetAvailabilityForm.dart';
 import 'package:pawfect_care/views/vet/Vet_Appointment.dart';
+import 'package:pawfect_care/views/vet/vet_profile.dart';
 import 'package:provider/provider.dart';
 
 class VetScreen extends StatelessWidget {
@@ -20,7 +21,7 @@ class VetScreen extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () async {
-              showLoading(context); 
+              showLoading(context);
               await authController.userLogout();
 
               if (authController.getErrorMessage != null) {
@@ -42,15 +43,25 @@ class VetScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          TextButton(onPressed: (){
-            goTo(context, VetAppointmenrt());
-          }, child: Text("Go to Appoint Page")),
-          Center(
-            child: Text("Veteran"),
+          TextButton(
+            onPressed: () {
+              goTo(context, VetAppointmenrt());
+            },
+            child: Text("Go to Appoint Page"),
           ),
-           TextButton(onPressed: (){
-            goTo(context, VetAvailabilityForm());
-          }, child: Text("Go to set Availibility Form")),
+          Center(child: Text("Veteran")),
+          TextButton(
+            onPressed: () {
+              goTo(context, VetAvailabilityForm());
+            },
+            child: Text("Go to set Availibility Form"),
+          ),
+          TextButton(
+            onPressed: () {
+              goTo(context, VetProfilePage());
+            },
+            child: Text("Go to Profile Page"),
+          ),
         ],
       ),
     );
